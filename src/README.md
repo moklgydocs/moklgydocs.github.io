@@ -65,6 +65,11 @@ highlights:
         details: 整理和归纳各种面试笔试题（包括后端等核心题库）
         link: /面试题/后端面试题/
 
+      - title: AI 面试题
+        icon: fa6-solid:robot
+        details: 大模型基础、Agent 核心、RAG 与工程化落地，附 15 类公司真实面经，三个开源仓库整合去重。
+        link: /面试题/AI面试题/
+
       - title: AI 工程实践
         icon: fa6-solid:robot
         details: 从 LLM 基础到 Agent 架构，从 Prompt 工程到业务落地的全链路 AI 实战体系。

@@ -172,6 +172,11 @@ export default navbar([
     ]
   },
   {
+    text: "AI 面试",
+    icon: "fa6-solid:file-circle-question",
+    link: "/面试题/AI面试题/"
+  },
+  {
     text: "语言",
     icon: "fa6-solid:language",
     prefix: "/语言/",
@@ -201,6 +206,7 @@ export default navbar([
   {
     text: "运维与部署",
     icon: "fa6-solid:rocket",
+    prefix: "/运维与部署/",
     children: [
       {
         text: "Docker & K8s",
