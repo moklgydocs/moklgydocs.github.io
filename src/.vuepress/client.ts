@@ -1,4 +1,5 @@
 import { defineClientConfig, resolveRoute } from "vuepress/client";
+import { nextTick } from "vue";
 import Test from "./components/Test.vue";
 import Note from "./components/Note.vue";
 import Tense from "./components/Tense.vue";
@@ -38,6 +39,61 @@ export default defineClientConfig({
         true,
       );
     }
+    // 阅读定位：侧边栏跟随当前文章滚动。
+    // theme-hope 只在 route.hash 变化时才滚动侧边栏到激活项（Sidebar.js 的 watchImmediate(route.hash)），
+    // 站内普通导航（上一页/下一页、文内跳转）hash 不变不触发，长侧边栏下激活项常在视口外。
+    // 这里在每次路由切换后统一补齐（初次整页加载由主题 onMounted 逻辑兜底）。
+    // SSR(Node 渲染)没有 window/requestAnimationFrame/document,浏览器专属逻辑必须整体跳过。
+    if (typeof window !== "undefined") {
+      const scrollSidebarToActive = (path: string): void => {
+        const sidebar = document.querySelector<HTMLElement>(".vp-sidebar");
+        if (!sidebar) return;
+        const links = document.querySelectorAll<HTMLAnchorElement>(
+          ".vp-sidebar a.vp-sidebar-link",
+        );
+        let fallback: HTMLAnchorElement | null = null;
+        for (const link of links) {
+          if (!link.classList.contains("active")) continue;
+          if (link.getAttribute("href") === path) {
+            fallback = link;
+            break;
+          }
+          fallback ??= link;
+        }
+        if (!fallback) return;
+        // 激活项已在侧边栏视口内时不打扰，溢出时才滚动并居中
+        const { top, bottom } = fallback.getBoundingClientRect();
+        const { top: sTop, bottom: sBottom } =
+          sidebar.getBoundingClientRect();
+        if (top < sTop || bottom > sBottom)
+          fallback.scrollIntoView({ block: "center" });
+      };
+      router.afterEach((to) => {
+        void nextTick().then(() =>
+          requestAnimationFrame(() => scrollSidebarToActive(to.path)),
+        );
+      });
+
+      // SPA 懒加载分片失败兜底:部署后 hash 变更 / WebView 内存回收会让路由 chunk
+      // 加载失败,表现为"点击无反应"。整页重载目标页即可恢复;
+      // sessionStorage 防重入,同一目标只兜底一次,避免死循环。
+      router.onError((error, to) => {
+        if (!to) return;
+        const msg = String((error as Error)?.message ?? "");
+        if (!/dynamically imported module/i.test(msg)) return;
+        const target = to.fullPath || to.path;
+        if (!target) return;
+        try {
+          const key = "vp-chunk-retry:" + target;
+          if (sessionStorage.getItem(key)) return;
+          sessionStorage.setItem(key, "1");
+        } catch {
+          /* 隐私模式下 sessionStorage 可能不可用,直接重载 */
+        }
+        window.location.assign(target);
+      });
+    }
+
     app.component("Test", Test);
     app.component("Note", Note);
     app.component("Tense", Tense);

@@ -67,6 +67,7 @@ export default hopeTheme({
   },
 
   plugins: {
+    git: false,
     slimsearch: {
       locales: {
         "/": {

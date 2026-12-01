@@ -211,3 +211,20 @@
     font-size: 1.3rem;
   }
 }
+
+/* ── 侧边栏 · 当前文章定位强化 ─────────────────────── */
+
+/* 当前文章链接：左侧强调条（inset 阴影，不引起布局位移）+ 加粗 */
+.vp-sidebar a.vp-sidebar-link.active {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 0 var(--vp-c-accent);
+}
+
+/* 祖先分组标题：着色形成“路径链”（主题渲染了 .active 类但未配样式） */
+.vp-sidebar .vp-sidebar-header.active {
+  color: var(--vp-c-accent);
+
+  .vp-icon {
+    color: var(--vp-c-accent);
+  }
+}

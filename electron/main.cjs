@@ -1,7 +1,6 @@
-const { app, BrowserWindow, protocol, net } = require('electron');
+const { app, BrowserWindow, protocol } = require('electron');
 const path = require('path');
-const fs = require('fs');
-const { pathToFileURL } = require('url');
+const { serveFile, resolveAppFile } = require('./serve.cjs');
 
 const DIST = path.join(__dirname, '..', 'src', '.vuepress', 'dist');
 
@@ -18,20 +17,9 @@ app.whenReady().then(() => {
   protocol.handle('app', (request) => {
     const { pathname } = new URL(request.url);
     const rel = decodeURIComponent(pathname);
-    let filePath = path.join(DIST, rel);
-
-    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-      filePath = path.join(filePath, 'index.html');
-    }
-    if (!fs.existsSync(filePath)) {
-      // 无扩展名的路由回退到 SPA 入口;静态资源缺失则返回 404
-      if (!path.extname(rel)) {
-        filePath = path.join(DIST, 'index.html');
-      } else {
-        return new Response(null, { status: 404 });
-      }
-    }
-    return net.fetch(pathToFileURL(filePath).toString());
+    const filePath = resolveAppFile(DIST, rel);
+    if (!filePath) return new Response(null, { status: 404 });
+    return serveFile(filePath, request);
   });
 
   const win = new BrowserWindow({
