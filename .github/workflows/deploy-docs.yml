@@ -39,6 +39,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          sparse-checkout: |
+            /*
+            !/src/.vuepress/public/audio/
+          sparse-checkout-cone-mode: false
 
       - name: 设置 pnpm
         uses: pnpm/action-setup@v4
@@ -53,8 +57,16 @@ jobs:
       - name: 安装依赖
         run: pnpm install --frozen-lockfile
 
-      # 音频体积大且与单站无关：本片构建先剔掉，最后由 merge 统一补一次，避免 15 份拷贝。
-      - name: 剔除音频
+      - name: 配置 Swap
+        run: |
+          if [ -f /swapfile ]; then sudo swapoff /swapfile && sudo rm /swapfile; fi
+          sudo fallocate -l 8G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+
+      - name: 剔除音频(稀疏检出残留兜底)
         run: rm -rf src/.vuepress/public/audio
 
       - name: 构建 ${{ matrix.id }}
@@ -72,7 +84,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout(需要音频)
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
@@ -90,7 +102,6 @@ jobs:
             echo "合并 $d"
             cp -rn "$d". dist/ 2>/dev/null || true
           done
-          # 音频只在这里补一次（各分片构建时已剔除）
           if [ -d src/.vuepress/public/audio ]; then
             mkdir -p dist/audio
             cp -rn src/.vuepress/public/audio/. dist/audio/ 2>/dev/null || true
