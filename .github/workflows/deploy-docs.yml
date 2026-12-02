@@ -57,15 +57,6 @@ jobs:
       - name: 安装依赖
         run: pnpm install --frozen-lockfile
 
-      - name: 配置 Swap
-        run: |
-          if [ -f /swapfile ]; then sudo swapoff /swapfile && sudo rm /swapfile; fi
-          sudo fallocate -l 8G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
-          free -h
-
       - name: 剔除音频(稀疏检出残留兜底)
         run: rm -rf src/.vuepress/public/audio
 
