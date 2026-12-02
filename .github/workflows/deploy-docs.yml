@@ -5,11 +5,35 @@ on:
       - hopetheme
 permissions:
   contents: write
+
 jobs:
-  deploy-gh-pages:
+  # 15 个构建单元并行，各自独立 runner/堆，互不挤占内存。
+  # 构建单元定义见 src/.vuepress/sites/registry.ts（SITE_ID 由 matrix 传入）。
+  build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: portal,    heap: 4096  }
+          - { id: interview, heap: 8192  }
+          - { id: backend-a, heap: 8192  }
+          - { id: backend-b, heap: 8192  }
+          - { id: business,  heap: 12288 }
+          - { id: frontend,  heap: 8192  }
+          - { id: ai-eng-a,  heap: 8192  }
+          - { id: ai-eng-b,  heap: 8192  }
+          - { id: ai-eng-c,  heap: 8192  }
+          - { id: ai-eng-d,  heap: 8192  }
+          - { id: ai-a,      heap: 8192  }
+          - { id: ai-b,      heap: 8192  }
+          - { id: lang-a,    heap: 8192  }
+          - { id: lang-b,    heap: 8192  }
+          - { id: cs,        heap: 12288 }
     env:
       CI: true
+      NODE_OPTIONS: --max_old_space_size=${{ matrix.heap }}
+      SITE_ID: ${{ matrix.id }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,94 +53,63 @@ jobs:
       - name: 安装依赖
         run: pnpm install --frozen-lockfile
 
-      - name: 配置 Swap 空间
-        run: |
-          if [ -f /swapfile ]; then sudo swapoff /swapfile && sudo rm /swapfile; fi
-          sudo fallocate -l 16G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
-          free -h
+      # 音频体积大且与单站无关：本片构建先剔掉，最后由 merge 统一补一次，避免 15 份拷贝。
+      - name: 剔除音频
+        run: rm -rf src/.vuepress/public/audio
 
-      - name: 构建主站(分片 1/6,不含 ai-eng/d2l)
-        env:
-          NODE_OPTIONS: --max_old_space_size=16384
-        run: |
-          mkdir -p /tmp/stash
-          mv src/ai-eng "/tmp/stash/ai-eng"
-          mv "src/动手学深度学习" "/tmp/stash/d2l"
-          pnpm run docs:build
+      - name: 构建 ${{ matrix.id }}
+        run: pnpm exec vuepress-vite build src --dest .build/${{ matrix.id }}
 
-      - name: 构建 ai-eng 分片 A(阶段 00-05)
-        env:
-          NODE_OPTIONS: --max_old_space_size=8192
-        run: |
-          mv "/tmp/stash/ai-eng" src/ai-eng
-          rm -rf src/.vuepress/.temp src/.vuepress/.cache
-          sed -i "s#pagePatterns: \[.*\]#pagePatterns: ['ai-eng/README.md', 'ai-eng/0[0-5]*/**/*.md']#" src/.vuepress/config.ts
-          pnpm exec vuepress-vite build src --dest .build/ai-eng-a
+      - name: 上传分片产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ matrix.id }}
+          path: .build/${{ matrix.id }}
+          compression-level: 0
+          retention-days: 2
 
-      - name: 构建 ai-eng 分片 B(阶段 06-11)
-        env:
-          NODE_OPTIONS: --max_old_space_size=8192
-        run: |
-          rm -rf src/.vuepress/.temp src/.vuepress/.cache
-          sed -i "s#pagePatterns: \[.*\]#pagePatterns: ['ai-eng/0[6-9]*/**/*.md', 'ai-eng/1[0-1]*/**/*.md']#" src/.vuepress/config.ts
-          pnpm exec vuepress-vite build src --dest .build/ai-eng-b
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-      - name: 构建 ai-eng 分片 C(阶段 12-16)
-        env:
-          NODE_OPTIONS: --max_old_space_size=8192
-        run: |
-          rm -rf src/.vuepress/.temp src/.vuepress/.cache
-          sed -i "s#pagePatterns: \[.*\]#pagePatterns: ['ai-eng/1[2-6]*/**/*.md']#" src/.vuepress/config.ts
-          pnpm exec vuepress-vite build src --dest .build/ai-eng-c
-
-      - name: 构建 ai-eng 分片 D(阶段 17-19)
-        env:
-          NODE_OPTIONS: --max_old_space_size=8192
-        run: |
-          rm -rf src/.vuepress/.temp src/.vuepress/.cache
-          sed -i "s#pagePatterns: \[.*\]#pagePatterns: ['ai-eng/1[7-9]*/**/*.md']#" src/.vuepress/config.ts
-          pnpm exec vuepress-vite build src --dest .build/ai-eng-d
-
-      - name: 构建 d2l 分片(分片 6/6)
-        env:
-          NODE_OPTIONS: --max_old_space_size=12288
-        run: |
-          mv "/tmp/stash/d2l" "src/动手学深度学习"
-          rm -rf src/.vuepress/.temp src/.vuepress/.cache
-          sed -i "s#pagePatterns: \[.*\]#pagePatterns: ['动手学深度学习/**/*.md']#" src/.vuepress/config.ts
-          pnpm exec vuepress-vite build src --dest .build/d2l
+      - name: 下载全部分片
+        uses: actions/download-artifact@v4
+        with:
+          pattern: site-*
+          path: artifacts
 
       - name: 合并分片产物
         run: |
-          cp -r .build/ai-eng-a/ai-eng src/.vuepress/dist/
-          cp -rn .build/ai-eng-a/assets/* src/.vuepress/dist/assets/ 2>/dev/null || true
-          cp -rn .build/ai-eng-b/ai-eng/* src/.vuepress/dist/ai-eng/ 2>/dev/null || true
-          cp -rn .build/ai-eng-b/assets/* src/.vuepress/dist/assets/ 2>/dev/null || true
-          cp -rn .build/ai-eng-c/ai-eng/* src/.vuepress/dist/ai-eng/ 2>/dev/null || true
-          cp -rn .build/ai-eng-c/assets/* src/.vuepress/dist/assets/ 2>/dev/null || true
-          cp -rn .build/ai-eng-d/ai-eng/* src/.vuepress/dist/ai-eng/ 2>/dev/null || true
-          cp -rn .build/ai-eng-d/assets/* src/.vuepress/dist/assets/ 2>/dev/null || true
-          cp -r ".build/d2l/动手学深度学习" src/.vuepress/dist/
-          cp -rn .build/d2l/assets/* src/.vuepress/dist/assets/ 2>/dev/null || true
-          touch src/.vuepress/dist/.nojekyll
+          mkdir -p dist
+          for d in artifacts/*/; do
+            echo "合并 $d"
+            cp -rn "$d". dist/ 2>/dev/null || true
+          done
+          # 音频只在这里补一次（各分片构建时已剔除）
+          if [ -d src/.vuepress/public/audio ]; then
+            mkdir -p dist/audio
+            cp -rn src/.vuepress/public/audio/. dist/audio/ 2>/dev/null || true
+          fi
+          touch dist/.nojekyll
+          du -sh dist
+          ls dist | head -20
 
-      - name: 验证产物
-        run: ls -la src/.vuepress/dist/ src/.vuepress/dist/ai-eng | head -30
-
-      - name: 部署文档
+      - name: 部署到 gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: src/.vuepress/dist
+          folder: dist
 
       - name: 上传 dist 供三端打包(不阻塞部署)
         uses: actions/upload-artifact@v4
         continue-on-error: true
         with:
           name: site-dist
-          path: src/.vuepress/dist
+          path: dist
           compression-level: 0
           retention-days: 3

@@ -1,11 +1,10 @@
-import { navbar } from "vuepress-theme-hope";
-
-export default navbar([
+// 导航原始配置。各站点在 theme.ts 里按目录前缀过滤后再交给 theme-hope 的 navbar()。
+export const navbarConfig: any[] = [
   "/",
   {
     text: "前端开发",
     icon: "fa6-solid:laptop-code",
-    prefix: "/前端开发/",
+    prefix: "/frontend/",
     children: [
       {
         text: "React 19 教程",
@@ -45,14 +44,14 @@ export default navbar([
       {
         text: "前端面试题",
         icon: "fa6-solid:file-circle-question",
-        link: "/面试题/前端面试题/"
+        link: "/interview/前端面试题/"
       },
     ]
   },
   {
     text: "后端开发",
     icon: "fa6-solid:code",
-    prefix: "/后端开发/",
+    prefix: "/backend/",
     children: [
       {
         text: "ASP.NET Core",
@@ -87,14 +86,14 @@ export default navbar([
       {
         text: "后端面试题",
         icon: "fa6-solid:file-circle-question",
-        link: "/面试题/后端面试题/"
+        link: "/interview/后端面试题/"
       },
     ],
   },
   {
     text: "架构与设计",
     icon: "fa6-solid:sitemap",
-    prefix: "/架构与设计/",
+    prefix: "/architecture/",
     children: [
       {
         text: "设计模式",
@@ -106,7 +105,7 @@ export default navbar([
   {
     text: "计算机学科",
     icon: "fa6-solid:graduation-cap",
-    prefix: "/计算机学科/",
+    prefix: "/cs/",
     children: [
       {
         text: "计算机网络",
@@ -138,7 +137,7 @@ export default navbar([
   {
     text: "AI 实践",
     icon: "fa6-solid:robot",
-    link: "/AI实践/"
+    link: "/ai-practice/"
   },
   {
     text: "AI 书籍",
@@ -147,22 +146,22 @@ export default navbar([
       {
         text: "AI 知识库 (JavaGuide)",
         icon: "fa6-solid:book-open-reader",
-        link: "/AI知识库/"
+        link: "/ai-kb/"
       },
       {
         text: "从零构建智能体 (Hello-Agents)",
         icon: "fa6-solid:robot",
-        link: "/从零构建智能体/"
+        link: "/ai-agent/"
       },
       {
         text: "深入理解 AI Agent",
         icon: "fa6-solid:wand-magic-sparkles",
-        link: "/深入理解AIAgent/"
+        link: "/ai-agent-internals/"
       },
       {
         text: "动手学深度学习 (d2l-zh)",
         icon: "fa6-solid:brain",
-        link: "/动手学深度学习/"
+        link: "/d2l/"
       },
       {
         text: "AI 工程实战(从零到生产)",
@@ -174,12 +173,12 @@ export default navbar([
   {
     text: "AI 面试",
     icon: "fa6-solid:file-circle-question",
-    link: "/面试题/AI面试题/"
+    link: "/interview/AI面试题/"
   },
   {
     text: "语言",
     icon: "fa6-solid:language",
-    prefix: "/语言/",
+    prefix: "/lang/",
     children: [
       {
         text: "英语 · 语法俱乐部",
@@ -206,7 +205,7 @@ export default navbar([
   {
     text: "运维与部署",
     icon: "fa6-solid:rocket",
-    prefix: "/运维与部署/",
+    prefix: "/ops/",
     children: [
       {
         text: "Docker & K8s",
@@ -218,11 +217,11 @@ export default navbar([
   {
     text: "Linux",
     icon: "fa6-brands:linux",
-    link: "/Linux/"
+    link: "/linux/"
   },
   {
     text: "关于我",
     icon: "fa6-solid:user",
     link: "/portfolio"
   }
-]);
+];

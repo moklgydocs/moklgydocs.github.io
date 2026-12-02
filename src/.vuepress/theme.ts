@@ -1,92 +1,127 @@
-import { hopeTheme } from "vuepress-theme-hope";
-import navbar from "./navbar.js";
-import sidebar from "./sidebar.js";
+import { hopeTheme, navbar, sidebar } from "vuepress-theme-hope";
+import { navbarConfig } from "./navbar.js";
+import { sidebarGroups } from "./sidebar.js";
+import { SITE_DIRS, SITE_ENTRIES } from "./sites/registry.js";
 
-export default hopeTheme({
-  author: {
-    name: "Moklgy",
-    url: "https://github.com/moklgydocs",
-  },
-  themeColor: {
-    blue: "#2196f3",
-    cyan: "#00ffcc", // Added cyber cyan
-    red: "#f26d6d",
-    green: "#3eaf7c",
-    orange: "#fb9b5f",
-  },
+/** 取导航项对应的顶层目录（"/backend/" → "backend"） */
+const topDir = (value: unknown): string =>
+  String(value ?? "")
+    .replace(/^\//, "")
+    .split("/")[0];
 
-  logo: "/logo.svg",
-
-  repo: "moklgydocs/moklgydocs.github.io",
-
-  docsDir: "src",
-
-  navbar,
-  sidebar,
-
-  footer: "Transmission Clear",
-  displayFooter: false,
-
-  metaLocales: {
-    editLink: "在 GitHub 上编辑此页",
-  },
-
-  markdown: {
-    align: true,
-    attrs: true,
-    codeTabs: true,
-    component: true,
-    demo: true,
-    figure: true,
-    gfm: true,
-    imgLazyload: true,
-    imgSize: true,
-    include: true,
-    mark: true,
-    math: {
-      type: "katex",
+/** 本站导航 = 首页 + 本站栏目 + 站点导航下拉 + 关于我 */
+const siteNavbar = (site: string) => {
+  const dirs = SITE_DIRS[site] ?? [];
+  const own = navbarConfig.filter((item: any) => {
+    if (typeof item === "string") return false;
+    return dirs.includes(topDir(item.prefix ?? item.link));
+  });
+  return navbar([
+    "/",
+    ...own,
+    {
+      text: "站点导航",
+      icon: "fa6-solid:compass",
+      children: SITE_ENTRIES,
     },
-    // plantuml: true,  // 未使用，关闭以节省构建内存
-    spoiler: true,
-    sub: true,
-    sup: true,
-    tabs: true,
-    tasklist: true,
-    vPre: true,
-    highlighter: {
-      type: "shiki",
-      theme: "one-dark-pro", // 苹果浅色
+    {
+      text: "关于我",
+      icon: "fa6-solid:user",
+      link: "/portfolio",
     },
-    mermaid: true,
-  },
+  ]);
+};
 
-  encrypt: {
-    config: {
-      "/Linux/配置云服务器.html": ["967552"],
+/** 本站侧栏 = 只保留本站目录对应的顶层分组 */
+const siteSidebar = (site: string) => {
+  const dirs = SITE_DIRS[site] ?? [];
+  const groups = sidebarGroups.filter((group: any) =>
+    dirs.some((dir) => String(group.prefix ?? "").startsWith(`${dir}/`)),
+  );
+  return sidebar({ "/": groups });
+};
+
+export const createTheme = (site: string) =>
+  hopeTheme({
+    author: {
+      name: "Moklgy",
+      url: "https://github.com/moklgydocs",
     },
-  },
+    themeColor: {
+      blue: "#2196f3",
+      cyan: "#00ffcc",
+      red: "#f26d6d",
+      green: "#3eaf7c",
+      orange: "#fb9b5f",
+    },
+    logo: "/logo.svg",
+    repo: "moklgydocs/moklgydocs.github.io",
+    docsDir: "src",
+    navbar: siteNavbar(site),
+    sidebar: siteSidebar(site),
 
-  plugins: {
-    git: false,
-    slimsearch: {
-      locales: {
-        "/": {
-          placeholder: "搜索...",
-        },
+    footer: "Transmission Clear",
+    displayFooter: false,
+
+    metaLocales: {
+      editLink: "在 GitHub 上编辑此页",
+    },
+
+    markdown: {
+      align: true,
+      attrs: true,
+      codeTabs: true,
+      component: true,
+      demo: true,
+      figure: true,
+      gfm: true,
+      imgLazyload: true,
+      imgSize: true,
+      include: true,
+      mark: true,
+      math: {
+        type: "katex",
+      },
+      spoiler: true,
+      sub: true,
+      sup: true,
+      tabs: true,
+      tasklist: true,
+      vPre: true,
+      highlighter: {
+        type: "shiki",
+        theme: "one-dark-pro",
+      },
+      mermaid: true,
+    },
+
+    encrypt: {
+      config: {
+        "/linux/配置云服务器.html": ["967552"],
       },
     },
-    components: {
-      components: ["Badge", "VPCard"],
+
+    plugins: {
+      git: false,
+      slimsearch: {
+        locales: {
+          "/": {
+            placeholder: "搜索...",
+          },
+        },
+      },
+      components: {
+        components: ["Badge", "VPCard"],
+      },
+      icon: {
+        prefix: "fa6-solid:",
+      },
+      comment: {
+        provider: "Giscus",
+        repo: "moklgydocs/moklgydocs.github.io",
+        repoId: "R_kgDOOgzE7A",
+        category: "General",
+        categoryId: "DIC_kwDOOgzE7M4C57ms",
+      },
     },
-    icon: {
-      prefix: "fa6-solid:",
-    },
-    comment: {
-      provider: "Giscus",
-      repo: "moklgydocs/moklgydocs.github.io", // data-repo
-      repoId: "R_kgDOOgzE7A", // data-repo-id
-      category: "General", // data-category
-      categoryId: "DIC_kwDOOgzE7M4C57ms", // data-category-id
-    },
-  },
-});
+  });

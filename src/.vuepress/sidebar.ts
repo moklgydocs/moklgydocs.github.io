@@ -1,11 +1,9 @@
-import { sidebar } from "vuepress-theme-hope";
-
-export default sidebar({
-  "/": [
+// 侧栏原始配置。各站点在 theme.ts 里按目录前缀过滤后再交给 theme-hope 的 sidebar()。
+export const sidebarGroups: any[] = [
     {
       text: "后端开发",
       icon: "fa6-solid:code",
-      prefix: "后端开发/",
+      prefix: "backend/",
       collapsible: true,
       children: [
         {
@@ -911,7 +909,7 @@ export default sidebar({
     {
       text: "前端开发",
       icon: "fa6-solid:laptop-code",
-      prefix: "前端开发/",
+      prefix: "frontend/",
       collapsible: true,
       children: [
         "",
@@ -1158,14 +1156,14 @@ export default sidebar({
     {
       text: "架构与设计",
       icon: "fa6-solid:sitemap",
-      prefix: "架构与设计/",
+      prefix: "architecture/",
       collapsible: true,
       children: "structure",
     },
     {
       text: "计算机学科",
       icon: "fa6-solid:graduation-cap",
-      prefix: "计算机学科/",
+      prefix: "cs/",
       collapsible: true,
       children: [
         {
@@ -1208,7 +1206,7 @@ export default sidebar({
     {
       text: "AI 实践",
       icon: "fa6-solid:robot",
-      prefix: "AI实践/",
+      prefix: "ai-practice/",
       collapsible: true,
       children: [
         {
@@ -1473,7 +1471,7 @@ export default sidebar({
         {
           text: "AI 知识库",
           icon: "fa6-solid:book-open-reader",
-          prefix: "AI知识库/",
+          prefix: "ai-kb/",
           collapsible: true,
           children: [
             "",
@@ -1518,7 +1516,7 @@ export default sidebar({
         {
           text: "从零构建智能体",
           icon: "fa6-solid:robot",
-          prefix: "从零构建智能体/",
+          prefix: "ai-agent/",
           collapsible: true,
           sidebarSorter: ["readme", "order", "filename"],
           children: [
@@ -1553,7 +1551,7 @@ export default sidebar({
         {
           text: "深入理解 AI Agent",
           icon: "fa6-solid:wand-magic-sparkles",
-          prefix: "深入理解AIAgent/",
+          prefix: "ai-agent-internals/",
           collapsible: true,
           children: [
             "",
@@ -1575,7 +1573,7 @@ export default sidebar({
         {
           text: "动手学深度学习",
           icon: "fa6-solid:brain",
-          prefix: "动手学深度学习/",
+          prefix: "d2l/",
           collapsible: true,
           children: [
             "",
@@ -2512,7 +2510,7 @@ export default sidebar({
     {
       text: "运维与部署",
       icon: "fa6-solid:rocket",
-      prefix: "运维与部署/",
+      prefix: "ops/",
       collapsible: true,
       children: [
         "",
@@ -2598,7 +2596,7 @@ export default sidebar({
     {
       text: "Linux",
       icon: "fa6-brands:linux",
-      prefix: "Linux/",
+      prefix: "linux/",
       collapsible: true,
       children: [
         "",
@@ -2721,7 +2719,7 @@ export default sidebar({
     {
       text: "面试题",
       icon: "fa6-solid:file-circle-question",
-      prefix: "面试题/",
+      prefix: "interview/",
       collapsible: true,
       children: [
         {
@@ -2764,14 +2762,14 @@ export default sidebar({
     {
       text: "业务系统",
       icon: "fa6-solid:building",
-      prefix: "业务系统/",
+      prefix: "business/",
       collapsible: true,
       children: "structure",
     },
     {
       text: "语言",
       icon: "fa6-solid:language",
-      prefix: "语言/",
+      prefix: "lang/",
       collapsible: true,
       children: [
         {
@@ -2919,5 +2917,32 @@ export default sidebar({
         },
       ],
     },
-  ],
-});
+  {
+    text: "AI 知识库",
+    icon: "fa6-solid:book-open-reader",
+    prefix: "ai-kb/",
+    collapsible: true,
+    children: "structure",
+  },
+  {
+    text: "从零构建智能体",
+    icon: "fa6-solid:robot",
+    prefix: "ai-agent/",
+    collapsible: true,
+    children: "structure",
+  },
+  {
+    text: "深入理解 AI Agent",
+    icon: "fa6-solid:microchip",
+    prefix: "ai-agent-internals/",
+    collapsible: true,
+    children: "structure",
+  },
+  {
+    text: "动手学深度学习",
+    icon: "fa6-solid:brain",
+    prefix: "d2l/",
+    collapsible: true,
+    children: "structure",
+  },
+];

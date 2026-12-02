@@ -16,7 +16,7 @@ tagline: ⚡ Cyber · 架构设计 / 全栈开发 / 运维部署，记录技术�
 actions:
   - text: 启动主引擎
     icon: rocket
-    link: /后端开发/ASP.NET_Core/
+    link: /backend/ASP.NET_Core/
     type: primary
 
   - text: 核心控制台
@@ -33,52 +33,52 @@ highlights:
       - title: .NET Core 节点
         icon: server
         details: 深入 ASP.NET Core 原理、ABP 框架核心机制。建立强健的领域驱动后台服务阵列。
-        link: /后端开发/ASP.NET_Core/
+        link: /backend/ASP.NET_Core/
 
       - title: 架构蓝图规划
         icon: sitemap
         details: 拆解复杂系统拓扑，运用经典模式构建零耦合的模块化组件体系。
-        link: /架构与设计/设计模式/
+        link: /architecture/设计模式/
 
       - title: 前沿前端介质
         icon: laptop-code
         details: 接入 Vue/React 全息面板，探索赛博庞克风 UX 与跨端响应式应用。
-        link: /前端开发/
+        link: /frontend/
         
       - title: Linux 系统深潜
         icon: fa6-brands:linux
         details: 深潜底层内核网络，精通各种命令行魔法与守护进程服务构建。
-        link: /Linux/
+        link: /linux/
         
       - title: 云端自动化网格
         icon: cloud
         details: 容器集群调度算法与 CI/CD 自动化编排，保持服务器始终脉动。
-        link: /运维与部署/
+        link: /ops/
         
       - title: 语言
         icon: language
         details: 业余爱好与外语学习
-        link: /语言/
+        link: /lang/
         
       - title: 面试题与解析
         icon: fa6-solid:file-circle-question
         details: 整理和归纳各种面试笔试题（包括后端等核心题库）
-        link: /面试题/后端面试题/
+        link: /interview/后端面试题/
 
       - title: AI 面试题
         icon: fa6-solid:robot
         details: 大模型基础、Agent 核心、RAG 与工程化落地，附 15 类公司真实面经，三个开源仓库整合去重。
-        link: /面试题/AI面试题/
+        link: /interview/AI面试题/
 
       - title: AI 工程实践
         icon: fa6-solid:robot
         details: 从 LLM 基础到 Agent 架构，从 Prompt 工程到业务落地的全链路 AI 实战体系。
-        link: /AI实践/
+        link: /ai-practice/
 
       - title: ERP 业务系统
         icon: fa6-solid:building
         details: 产品研发、采购、生产、库存、销售、MRP、财务——企业级 ERP 全模块拆解。
-        link: /业务系统/
+        link: /business/
 
 copyright: false
 footer: system online

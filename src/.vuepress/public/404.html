@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面已迁移 · Moklgy 的异星基站</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#0f1419; color:#e6e6e6; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .box { max-width:640px; padding:32px; }
+  h1 { font-size:1.25rem; margin:0 0 12px; color:#00ffcc; }
+  p { line-height:1.7; color:#b8c0c8; }
+  a { color:#2196f3; }
+  ul { columns:2; padding-left:1.1em; }
+  code { background:#1c2329; padding:2px 6px; border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>页面已迁移到子站</h1>
+  <p id="tip">正在跳转到新地址…</p>
+  <p>博客已按内容类型拆成 9 个子站，旧的中文路径会自动重定向。如果没跳转，请从下面选一个入口：</p>
+  <ul>
+    <li><a href="/">门户</a></li>
+    <li><a href="/interview/">面试题</a></li>
+    <li><a href="/backend/">后端开发</a></li>
+    <li><a href="/business/">业务系统</a></li>
+    <li><a href="/frontend/">前端开发</a></li>
+    <li><a href="/ai-eng/">AI 工程</a></li>
+    <li><a href="/ai-practice/">AI 应用</a></li>
+    <li><a href="/lang/">语言</a></li>
+    <li><a href="/cs/">计算机与运维</a></li>
+  </ul>
+  <p>仍找不到？多半是链接写错了，可以从 <a href="/">首页</a> 搜一下。</p>
+</div>
+<script>
+(function () {
+  // 旧中文顶层目录 → 新英文前缀
+  var MAP = {
+    "后端开发": "backend",
+    "架构与设计": "architecture",
+    "业务系统": "business",
+    "前端开发": "frontend",
+    "面试题": "interview",
+    "AI实践": "ai-practice",
+    "AI知识库": "ai-kb",
+    "从零构建智能体": "ai-agent",
+    "深入理解AIAgent": "ai-agent-internals",
+    "动手学深度学习": "d2l",
+    "语言": "lang",
+    "计算机学科": "cs",
+    "Linux": "linux",
+    "运维与部署": "ops"
+  };
+  var path = location.pathname;
+  try { path = decodeURI(path); } catch (e) {}
+  var parts = path.split("/").filter(Boolean);
+  if (!parts.length) return;
+  var target = MAP[parts[0]];
+  if (!target) return;
+  parts[0] = target;
+  var url = "/" + parts.join("/") + (path.endsWith("/") ? "/" : "") + location.search + location.hash;
+  document.getElementById("tip").innerHTML =
+    "正在跳转到 <code>" + url.replace(/</g, "&lt;") + "</code> …";
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
