@@ -124,7 +124,16 @@ export const createTheme = (site: string) =>
     },
 
     plugins: {
-      git: false,
+      // 注意：theme-hope 把 git:false 当作「build 时用默认配置启用」，
+      // 默认 createdTime/updatedTime/contributors 全开 → 每篇页面 spawn 一次
+      // `git log --follow`，2845 篇就是 2845 个 git 进程，CI 直接被拖死。
+      // 四项全关才会命中插件里那个早退分支，彻底不调 git。
+      git: {
+        createdTime: false,
+        updatedTime: false,
+        contributors: false,
+        changelog: false,
+      },
       slimsearch: {
         locales: {
           "/": {
