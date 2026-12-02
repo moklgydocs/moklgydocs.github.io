@@ -19,6 +19,34 @@ import ReadingMode from "./components/ReadingMode.vue";
 export default defineClientConfig({
   rootComponents: [ReadingMode],
   enhance({ app, router }) {
+    // 旧中文顶层路径 → 新英文前缀。VuePress 会用自己的 404 页覆盖 public/404.html，
+    // 所以旧链接兜底放在客户端：整页加载到旧地址时（站点内任意 404 也会走这里），首段命中就跳转。
+    if (typeof window !== "undefined") {
+      const LEGACY: Record<string, string> = {
+        后端开发: "backend",
+        架构与设计: "architecture",
+        业务系统: "business",
+        前端开发: "frontend",
+        面试题: "interview",
+        AI知识库: "ai-kb",
+        从零构建智能体: "ai-agent",
+        深入理解AIAgent: "ai-agent-internals",
+        动手学深度学习: "d2l",
+        语言: "lang",
+        计算机学科: "cs",
+        Linux: "linux",
+        运维与部署: "ops",
+      };
+      const pathname = decodeURI(window.location.pathname);
+      const segments = pathname.split("/").filter(Boolean);
+      const legacy = segments.length ? LEGACY[segments[0]] : undefined;
+      if (legacy) {
+        segments[0] = legacy;
+        const target =
+          "/" + segments.join("/") + (pathname.endsWith("/") ? "/" : "") + window.location.search + window.location.hash;
+        window.location.replace(target);
+      }
+    }
     // 分片构建产物合包后,跨分片链接在本分片路由表中不存在(SPA 客户端导航会渲 404)。
     // 不用路由守卫(往返/bfcache 场景不稳),改在捕获阶段拦截点击:
     // 目标不在本分片路由表 → 阻断 SPA 导航,强制整页加载,目标分片 bundle 接管。
