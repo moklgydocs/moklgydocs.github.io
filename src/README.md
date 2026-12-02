@@ -73,7 +73,7 @@ highlights:
       - title: AI 工程实践
         icon: fa6-solid:robot
         details: 从 LLM 基础到 Agent 架构，从 Prompt 工程到业务落地的全链路 AI 实战体系。
-        link: /ai-practice/
+        link: /ai-eng/
 
       - title: ERP 业务系统
         icon: fa6-solid:building

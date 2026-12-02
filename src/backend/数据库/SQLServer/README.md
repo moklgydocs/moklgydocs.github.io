@@ -39,5 +39,5 @@ tag:
 
 以下文档已存在于 ASP.NET Core 专栏中，本文档与其互为补充：
 
-- [SQL Server 进阶](/backend/ASP.NET_Core/SQL%20Server进阶/) — 窗口函数/执行计划/锁与事务/存储过程/业务建模/方法论/练习题
-- [SQL 知识库](/backend/ASP.NET_Core/SQL知识库/) — 查询进阶/性能优化/编写规范/解题思路/业务实战/面试与深度
+- [SQL Server 进阶](/backend/数据库/SQLServer/SQL%20Server进阶/) — 窗口函数/执行计划/锁与事务/存储过程/业务建模/方法论/练习题
+- [SQL 知识库](/backend/数据库/SQLServer/SQL知识库/) — 查询进阶/性能优化/编写规范/解题思路/业务实战/面试与深度

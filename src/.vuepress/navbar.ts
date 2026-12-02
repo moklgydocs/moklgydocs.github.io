@@ -135,9 +135,21 @@ export const navbarConfig: any[] = [
     ]
   },
   {
-    text: "AI 实践",
-    icon: "fa6-solid:robot",
-    link: "/ai-practice/"
+    text: "业务系统",
+    icon: "fa6-solid:building",
+    prefix: "/business/",
+    children: [
+      {
+        text: "ERP 业务知识库",
+        icon: "fa6-solid:diagram-project",
+        link: "ERP业务/"
+      },
+      {
+        text: "ERP 实施手册",
+        icon: "fa6-solid:book",
+        link: "ERP手册/"
+      }
+    ]
   },
   {
     text: "AI 书籍",

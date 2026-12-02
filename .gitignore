@@ -6,3 +6,6 @@ release/
 src/.vuepress/public/audio/friends-tv/
 *.apk
 verify_obs.sh.tmp
+.build/
+.tmp_*.mjs
+.tmp_*.cjs

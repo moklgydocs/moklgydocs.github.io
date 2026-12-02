@@ -9,13 +9,23 @@ const topDir = (value: unknown): string =>
     .replace(/^\//, "")
     .split("/")[0];
 
+/** 导航项按站点裁剪：有自身路径的直接判定；纯分组（无 prefix/link）递归裁剪子项 */
+const cutNav = (item: any, dirs: string[]): any => {
+  if (!item || typeof item !== "object") return null;
+  const own = item.prefix ?? item.link;
+  if (own) return dirs.includes(topDir(own)) ? item : null;
+  const kids = (item.children ?? [])
+    .map((kid: any) => (typeof kid === "string" ? kid : cutNav(kid, dirs)))
+    .filter((kid: any) => kid != null);
+  return kids.length ? { ...item, children: kids } : null;
+};
+
 /** 本站导航 = 首页 + 本站栏目 + 站点导航下拉 + 关于我 */
 const siteNavbar = (site: string) => {
   const dirs = SITE_DIRS[site] ?? [];
-  const own = navbarConfig.filter((item: any) => {
-    if (typeof item === "string") return false;
-    return dirs.includes(topDir(item.prefix ?? item.link));
-  });
+  const own = navbarConfig
+    .map((item: any) => (typeof item === "string" ? null : cutNav(item, dirs)))
+    .filter((item: any) => item != null);
   return navbar([
     "/",
     ...own,
@@ -32,12 +42,24 @@ const siteNavbar = (site: string) => {
   ]);
 };
 
-/** 本站侧栏 = 只保留本站目录对应的顶层分组 */
+/** 侧栏分组按站点裁剪：纯分组（无 prefix）保留父级、递归裁剪子项 */
+const cutSidebar = (group: any, dirs: string[]): any => {
+  if (!group || typeof group !== "object") return null;
+  if (group.prefix) {
+    return dirs.some((dir) => String(group.prefix).startsWith(`${dir}/`)) ? group : null;
+  }
+  const kids = (group.children ?? [])
+    .map((kid: any) => (typeof kid === "string" ? kid : cutSidebar(kid, dirs)))
+    .filter((kid: any) => kid != null);
+  return kids.length ? { ...group, children: kids } : null;
+};
+
+/** 本站侧栏 = 只保留本站目录对应的分组 */
 const siteSidebar = (site: string) => {
   const dirs = SITE_DIRS[site] ?? [];
-  const groups = sidebarGroups.filter((group: any) =>
-    dirs.some((dir) => String(group.prefix ?? "").startsWith(`${dir}/`)),
-  );
+  const groups = sidebarGroups
+    .map((group: any) => cutSidebar(group, dirs))
+    .filter((group: any) => group != null);
   return sidebar({ "/": groups });
 };
 

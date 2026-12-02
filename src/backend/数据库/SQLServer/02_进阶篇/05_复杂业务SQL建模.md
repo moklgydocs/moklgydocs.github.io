@@ -18,7 +18,7 @@ tag:
 > **现实业务从不简单——树形结构、历史追踪、多维报表、灵活扩展。** 本篇汇集最常见的复杂业务建模模式，用 SQL Server 的特性优雅解决。
 
 ::: tip 与现有内容的关系
-本篇聚焦 SQL Server 特性的业务建模方案。更多 SQL 建模方法论，参考 [SQL Server 进阶 · 复杂业务 SQL 建模](/backend/ASP.NET_Core/SQL%20Server进阶/05.复杂业务SQL建模.md)。
+本篇聚焦 SQL Server 特性的业务建模方案。更多 SQL 建模方法论，参考 [SQL Server 进阶 · 复杂业务 SQL 建模](/backend/数据库/SQLServer/SQL%20Server进阶/05.复杂业务SQL建模.md)。
 :::
 
 ---

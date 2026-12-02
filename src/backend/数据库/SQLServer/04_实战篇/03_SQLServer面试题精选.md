@@ -18,7 +18,7 @@ tag:
 > **20 道高频 SQL Server 面试题，覆盖基础到进阶。** 每道题给出核心答案和延伸要点，帮你从容应对面试。
 
 ::: tip 与现有内容的关系
-本文聚焦 SQL Server 特有的面试题。更多通用 SQL 面试题，参考 [SQL 知识库 · 高频 SQL 面试题精选](/backend/ASP.NET_Core/SQL知识库/06_面试与深度/01.高频SQL面试题精选.md) 和 [SQL Server vs MySQL 差异对照](/backend/ASP.NET_Core/SQL知识库/06_面试与深度/04.SQL%20Server%20vs%20MySQL差异对照.md)。
+本文聚焦 SQL Server 特有的面试题。更多通用 SQL 面试题，参考 [SQL 知识库 · 高频 SQL 面试题精选](/backend/数据库/SQLServer/SQL知识库/06_面试与深度/01.高频SQL面试题精选.md) 和 [SQL Server vs MySQL 差异对照](/backend/数据库/SQLServer/SQL知识库/06_面试与深度/04.SQL%20Server%20vs%20MySQL差异对照.md)。
 :::
 
 ---
@@ -423,7 +423,7 @@ CreditCard MASKED WITH (FUNCTION = 'partial(2,"XXXX",2)') -- ViXXXX04
 ## 参考资料
 
 - [SQL Server Documentation](https://learn.microsoft.com/en-us/sql/sql-server/)
-- [SQL 知识库 · 高频 SQL 面试题精选](/backend/ASP.NET_Core/SQL知识库/06_面试与深度/01.高频SQL面试题精选.md)
-- [SQL 知识库 · SQL Server vs MySQL 差异对照](/backend/ASP.NET_Core/SQL知识库/06_面试与深度/04.SQL%20Server%20vs%20MySQL差异对照.md)
+- [SQL 知识库 · 高频 SQL 面试题精选](/backend/数据库/SQLServer/SQL知识库/06_面试与深度/01.高频SQL面试题精选.md)
+- [SQL 知识库 · SQL Server vs MySQL 差异对照](/backend/数据库/SQLServer/SQL知识库/06_面试与深度/04.SQL%20Server%20vs%20MySQL差异对照.md)
 - [Orchard Core GitHub](https://github.com/OrchardCMS/OrchardCore)
 - [ABP Framework GitHub](https://github.com/abpframework/abp)

@@ -18,7 +18,7 @@ export const SITE_DIRS: Record<string, string[]> = {
   business: ["business"],
   frontend: ["frontend"],
   "ai-eng": ["ai-eng"],
-  ai: ["ai-practice", "ai-kb", "ai-agent", "ai-agent-internals", "d2l"],
+  ai: ["ai-kb", "ai-agent", "ai-agent-internals", "d2l"],
   lang: ["lang"],
   cs: ["cs", "linux", "ops"],
 };
@@ -31,7 +31,7 @@ export const SITE_ENTRIES = [
   { text: "业务系统", icon: "fa6-solid:building", link: "/business/" },
   { text: "前端开发", icon: "fa6-solid:laptop-code", link: "/frontend/" },
   { text: "AI 工程", icon: "fa6-solid:brain", link: "/ai-eng/" },
-  { text: "AI 应用", icon: "fa6-solid:robot", link: "/ai-practice/" },
+  { text: "AI 书籍", icon: "fa6-solid:robot", link: "/ai-kb/" },
   { text: "语言", icon: "fa6-solid:language", link: "/lang/" },
   { text: "计算机与运维", icon: "fa6-solid:server", link: "/cs/" },
 ];
@@ -47,14 +47,13 @@ export const UNITS: Unit[] = [
   {
     id: "backend-a",
     site: "backend",
-    patterns: [...all(["backend/ASP.NET_Core", "backend/CSharp", "backend/ABP框架", "backend/权限设计"]), "backend/README.md"],
+    patterns: [...all(["backend/ASP.NET_Core", "backend/CSharp", "backend/ABP框架", "backend/权限设计", "backend/算法"]), "backend/README.md"],
   },
   {
     id: "backend-b",
     site: "backend",
     patterns: all([
       "backend/数据库",
-      "backend/算法",
       "backend/Redis",
       "backend/RabbitMQ",
       "backend/DotNet_IoT",
@@ -77,7 +76,7 @@ export const UNITS: Unit[] = [
   {
     id: "ai-a",
     site: "ai",
-    patterns: all(["ai-practice", "ai-kb", "ai-agent"]),
+    patterns: all(["ai-kb", "ai-agent"]),
   },
   {
     id: "ai-b",
