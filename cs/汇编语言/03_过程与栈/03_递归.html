@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="generator" content="VuePress 2.0.0-rc.27" />
+    <meta name="theme" content="VuePress Theme Hope 2.0.0-rc.105" />
+    <style>
+      :root {
+        --vp-c-bg: #fff;
+      }
+
+      [data-theme="dark"] {
+        --vp-c-bg: #1b1b1f;
+      }
+
+      html,
+      body {
+        background: var(--vp-c-bg);
+      }
+    </style>
+    <script>
+      const userMode = localStorage.getItem("vuepress-theme-hope-scheme");
+      const systemDarkMode =
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (userMode === "dark" || (userMode !== "light" && systemDarkMode)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    </script>
+    <link rel="icon" href="/logo.svg"><title>递归 | Moklgy 的异星基站</title><meta name="description" content="Moklgy 个人文档与技术博客">
+    <link rel="preload" href="/assets/style-D3IDiha0.css" as="style"><link rel="stylesheet" href="/assets/style-D3IDiha0.css">
+    <link rel="modulepreload" href="/assets/app-BB6Ykw7x.js"><link rel="modulepreload" href="/assets/runtime-core.esm-bundler-jC72uHyJ.js"><link rel="modulepreload" href="/assets/03_递归-7onygRVU.js">
+    
+  </head>
+  <body>
+    <div id="app"><!--[--><!--[--><!--[--><span tabindex="-1"></span><a href="#main-content" class="vp-skip-link sr-only">跳至主要內容</a><!--]--><!--[--><div class="theme-container external-link-icon has-toc" vp-container><!--[--><header id="navbar" class="vp-navbar" vp-navbar><div class="vp-navbar-start"><button type="button" class="vp-toggle-sidebar-button" title="Toggle Sidebar"><span class="icon"></span></button><!--[--><a class="route-link vp-brand" href="/" aria-label="带我回家"><img class="vp-nav-logo" src="/logo.svg" alt><!----><span class="vp-site-name hide-in-pad">Moklgy 的异星基站</span></a><!--]--></div><div class="vp-navbar-center"><!--[--><nav class="vp-nav-links"><div class="vp-nav-item hide-in-mobile"><a class="route-link auto-link" href="/" aria-label="/"><!---->/<!----></a></div><div class="vp-nav-item hide-in-mobile"><div class="vp-dropdown-wrapper"><button type="button" class="vp-dropdown-title" aria-label="计算机学科"><!--[--><VPIcon icon="fa6-solid:graduation-cap"></VPIcon>计算机学科<!--]--><span class="arrow"></span><ul class="vp-dropdown"><li class="vp-dropdown-item"><a class="route-link auto-link" href="/cs/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" aria-label="计算机网络"><!--[--><VPIcon icon="fa6-solid:network-wired" sizing="both"></VPIcon><!--]-->计算机网络<!----></a></li><li class="vp-dropdown-item"><a class="route-link route-link-active auto-link" href="/cs/%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/" aria-label="汇编语言"><!--[--><VPIcon icon="fa6-solid:microchip" sizing="both"></VPIcon><!--]-->汇编语言<!----></a></li><li class="vp-dropdown-item"><a class="route-link auto-link" href="/cs/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" aria-label="操作系统"><!--[--><VPIcon icon="fa6-solid:desktop" sizing="both"></VPIcon><!--]-->操作系统<!----></a></li><li class="vp-dropdown-item"><a class="route-link auto-link" href="/cs/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86/" aria-label="计算机组成原理"><!--[--><VPIcon icon="fa6-solid:memory" sizing="both"></VPIcon><!--]-->计算机组成原理<!----></a></li><li class="vp-dropdown-item"><a class="route-link auto-link" href="/cs/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF/" aria-label="数字电路"><!--[--><VPIcon icon="fa6-solid:toggle-on" sizing="both"></VPIcon><!--]-->数字电路<!----></a></li></ul></button></div></div><div class="vp-nav-item hide-in-mobile"><div class="vp-dropdown-wrapper"><button type="button" class="vp-dropdown-title" aria-label="运维与部署"><!--[--><VPIcon icon="fa6-solid:rocket"></VPIcon>运维与部署<!--]--><span class="arrow"></span><ul class="vp-dropdown"><li class="vp-dropdown-item"><a class="route-link auto-link" href="/ops/Docker_K8s/" aria-label="Docker &amp; K8s"><!--[--><VPIcon icon="fa6-brands:docker" sizing="both"></VPIcon><!--]-->Docker &amp; K8s<!----></a></li></ul></button></div></div><div class="vp-nav-item hide-in-mobile"><a class="route-link auto-link" href="/linux/" aria-label="Linux"><!--[--><VPIcon icon="fa6-brands:linux" sizing="height"></VPIcon><!--]-->Linux<!----></a></div><div class="vp-nav-item hide-in-mobile"><div class="vp-dropdown-wrapper"><button type="button" class="vp-dropdown-title" aria-label="站点导航"><!--[--><VPIcon icon="fa6-solid:compass"></VPIcon>站点导航<!--]--><span class="arrow"></span><ul class="vp-dropdown"><li class="vp-dropdown-item"><a class="route-link auto-link" href="/" aria-label="门户"><!--[--><VPIcon icon="fa6-solid:house" sizing="both"></VPIcon><!--]-->门户<!----></a></li><li class="vp-dropdown-item"><a class="route-link auto-link" href="/interview/" aria-label="面试题"><!--[--><VPIcon icon="fa6-solid:file-circle-question" sizing="both"></VPIcon><!--]-->面试题<!----></a></li><li class="vp-dropdown-item"><a class="route-link auto-link" href="/backend/" aria-label="后端开发"><!--[--><VPIcon icon="fa6-solid:code" sizing="both"></VPIcon><!--]-->后端开发<!----></a></li><li class="vp-dropdown-item"><a class="route-link auto-link" href="/business/" aria-label="业务系统"><!--[--><VPIcon icon="fa6-solid:building" sizing="both"></VPIcon><!--]-->业务系统<!----></a></li><li class="vp-dropdown-item"><a class="route-link auto-link" href="/frontend/" aria-label="前端开发"><!--[--><VPIcon icon="fa6-solid:laptop-code" sizing="both"></VPIcon><!--]-->前端开发<!----></a></li><li class="vp-dropdown-item"><a class="route-link auto-link" href="/ai-eng/" aria-label="AI 工程"><!--[--><VPIcon icon="fa6-solid:brain" sizing="both"></VPIcon><!--]-->AI 工程<!----></a></li><li class="vp-dropdown-item"><a class="route-link auto-link" href="/ai-kb/" aria-label="AI 书籍"><!--[--><VPIcon icon="fa6-solid:robot" sizing="both"></VPIcon><!--]-->AI 书籍<!----></a></li><li class="vp-dropdown-item"><a class="route-link auto-link" href="/lang/" aria-label="语言"><!--[--><VPIcon icon="fa6-solid:language" sizing="both"></VPIcon><!--]-->语言<!----></a></li><li class="vp-dropdown-item"><a class="route-link route-link-active auto-link" href="/cs/" aria-label="计算机与运维"><!--[--><VPIcon icon="fa6-solid:server" sizing="both"></VPIcon><!--]-->计算机与运维<!----></a></li></ul></button></div></div><div class="vp-nav-item hide-in-mobile"><a class="route-link auto-link" href="/portfolio.html" aria-label="关于我"><!--[--><VPIcon icon="fa6-solid:user" sizing="height"></VPIcon><!--]-->关于我<!----></a></div></nav><!--]--></div><div class="vp-navbar-end"><!--[--><!----><div class="vp-nav-item vp-action"><a class="vp-action-link" href="https://github.com/moklgydocs/moklgydocs.github.io" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" class="icon github-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-label="github icon" name="github" style="width:1.25rem;height:1.25rem;vertical-align:middle;"><path d="M511.957 21.333C241.024 21.333 21.333 240.981 21.333 512c0 216.832 140.544 400.725 335.574 465.664 24.49 4.395 32.256-10.07 32.256-23.083 0-11.69.256-44.245 0-85.205-136.448 29.61-164.736-64.64-164.736-64.64-22.315-56.704-54.4-71.765-54.4-71.765-44.587-30.464 3.285-29.824 3.285-29.824 49.195 3.413 75.179 50.517 75.179 50.517 43.776 75.008 114.816 53.333 142.762 40.79 4.523-31.66 17.152-53.377 31.19-65.537-108.971-12.458-223.488-54.485-223.488-242.602 0-53.547 19.114-97.323 50.517-131.67-5.035-12.33-21.93-62.293 4.779-129.834 0 0 41.258-13.184 134.912 50.346a469.803 469.803 0 0 1 122.88-16.554c41.642.213 83.626 5.632 122.88 16.554 93.653-63.488 134.784-50.346 134.784-50.346 26.752 67.541 9.898 117.504 4.864 129.834 31.402 34.347 50.474 78.123 50.474 131.67 0 188.586-114.73 230.016-224.042 242.09 17.578 15.232 33.578 44.672 33.578 90.454v135.85c0 13.142 7.936 27.606 32.854 22.87C862.25 912.597 1002.667 728.747 1002.667 512c0-271.019-219.648-490.667-490.71-490.667z"></path></svg></a></div><div class="vp-nav-item hide-in-mobile"><button type="button" class="vp-color-mode-switch" id="color-mode-switch"><svg xmlns="http://www.w3.org/2000/svg" class="icon auto-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-label="auto icon" name="auto" style="display:block;"><path d="M512 992C246.92 992 32 777.08 32 512S246.92 32 512 32s480 214.92 480 480-214.92 480-480 480zm0-840c-198.78 0-360 161.22-360 360 0 198.84 161.22 360 360 360s360-161.16 360-360c0-198.78-161.22-360-360-360zm0 660V212c165.72 0 300 134.34 300 300 0 165.72-134.28 300-300 300z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icon dark-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-label="dark icon" name="dark" style="display:none;"><path d="M524.8 938.667h-4.267a439.893 439.893 0 0 1-313.173-134.4 446.293 446.293 0 0 1-11.093-597.334A432.213 432.213 0 0 1 366.933 90.027a42.667 42.667 0 0 1 45.227 9.386 42.667 42.667 0 0 1 10.24 42.667 358.4 358.4 0 0 0 82.773 375.893 361.387 361.387 0 0 0 376.747 82.774 42.667 42.667 0 0 1 54.187 55.04 433.493 433.493 0 0 1-99.84 154.88 438.613 438.613 0 0 1-311.467 128z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icon light-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-label="light icon" name="light" style="display:none;"><path d="M952 552h-80a40 40 0 0 1 0-80h80a40 40 0 0 1 0 80zM801.88 280.08a41 41 0 0 1-57.96-57.96l57.96-58a41.04 41.04 0 0 1 58 58l-58 57.96zM512 752a240 240 0 1 1 0-480 240 240 0 0 1 0 480zm0-560a40 40 0 0 1-40-40V72a40 40 0 0 1 80 0v80a40 40 0 0 1-40 40zm-289.88 88.08-58-57.96a41.04 41.04 0 0 1 58-58l57.96 58a41 41 0 0 1-57.96 57.96zM192 512a40 40 0 0 1-40 40H72a40 40 0 0 1 0-80h80a40 40 0 0 1 40 40zm30.12 231.92a41 41 0 0 1 57.96 57.96l-57.96 58a41.04 41.04 0 0 1-58-58l58-57.96zM512 832a40 40 0 0 1 40 40v80a40 40 0 0 1-80 0v-80a40 40 0 0 1 40-40zm289.88-88.08 58 57.96a41.04 41.04 0 0 1-58 58l-57.96-58a41 41 0 0 1 57.96-57.96z"></path></svg></button></div><!--[--><button type="button" class="slimsearch-button" aria-label="搜索"><svg xmlns="http://www.w3.org/2000/svg" class="icon search-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-label="search icon"><path d="M192 480a256 256 0 1 1 512 0 256 256 0 0 1-512 0m631.776 362.496-143.2-143.168A318.464 318.464 0 0 0 768 480c0-176.736-143.264-320-320-320S128 303.264 128 480s143.264 320 320 320a318.016 318.016 0 0 0 184.16-58.592l146.336 146.368c12.512 12.48 32.768 12.48 45.28 0 12.48-12.512 12.48-32.768 0-45.28"></path></svg><div class="slimsearch-placeholder">搜索</div><div class="slimsearch-key-hints"><kbd class="slimsearch-key">Ctrl</kbd><kbd class="slimsearch-key">K</kbd></div></button><!--]--><!--]--><button type="button" class="vp-toggle-navbar-button" aria-label="Toggle Navbar" aria-expanded="false" aria-controls="nav-screen"><span><span class="vp-top"></span><span class="vp-middle"></span><span class="vp-bottom"></span></span></button></div></header><!----><!--]--><!----><div class="toggle-sidebar-wrapper"><span class="arrow start"></span></div><aside id="sidebar" class="vp-sidebar" vp-sidebar><!----><ul class="vp-sidebar-links"><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable active" type="button"><VPIcon icon="fa6-solid:graduation-cap" sizing="both"></VPIcon><span class="vp-sidebar-title">计算机学科</span><span class="vp-arrow down"></span></button><ul class="vp-sidebar-links"><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-solid:toggle-on" sizing="both"></VPIcon><span class="vp-sidebar-title">数字电路</span><span class="vp-arrow end"></span></button><!----></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-solid:memory" sizing="both"></VPIcon><span class="vp-sidebar-title">计算机组成原理</span><span class="vp-arrow end"></span></button><!----></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable active" type="button"><VPIcon icon="fa6-solid:microchip" sizing="both"></VPIcon><span class="vp-sidebar-title">汇编语言</span><span class="vp-arrow down"></span></button><ul class="vp-sidebar-links"><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-solid:cube" sizing="both"></VPIcon><span class="vp-sidebar-title">基础概念</span><span class="vp-arrow end"></span></button><!----></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-solid:code" sizing="both"></VPIcon><span class="vp-sidebar-title">汇编语言基础</span><span class="vp-arrow end"></span></button><!----></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable active" type="button"><VPIcon icon="fa6-solid:layer-group" sizing="both"></VPIcon><span class="vp-sidebar-title">过程与栈</span><span class="vp-arrow down"></span></button><ul class="vp-sidebar-links"><li><a class="route-link auto-link vp-sidebar-link" href="/cs/%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/03_%E8%BF%87%E7%A8%8B%E4%B8%8E%E6%A0%88/01_%E6%A0%88%E5%B8%A7%E4%B8%8E%E8%BF%87%E7%A8%8B%E8%B0%83%E7%94%A8.html" aria-label="栈帧与过程调用"><!--[--><VPIcon icon="fa6-solid:layer-group" sizing="both"></VPIcon><!--]-->栈帧与过程调用<!----></a></li><li><a class="route-link auto-link vp-sidebar-link" href="/cs/%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/03_%E8%BF%87%E7%A8%8B%E4%B8%8E%E6%A0%88/02_%E5%B1%80%E9%83%A8%E5%8F%98%E9%87%8F%E4%B8%8E%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92.html" aria-label="局部变量与参数传递"><!--[--><VPIcon icon="fa6-solid:arrow-right-arrow-left" sizing="both"></VPIcon><!--]-->局部变量与参数传递<!----></a></li><li><a class="route-link route-link-active auto-link vp-sidebar-link active" href="/cs/%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/03_%E8%BF%87%E7%A8%8B%E4%B8%8E%E6%A0%88/03_%E9%80%92%E5%BD%92.html" aria-label="递归"><!--[--><VPIcon icon="fa6-solid:rotate" sizing="both"></VPIcon><!--]-->递归<!----></a></li></ul></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-solid:microchip" sizing="both"></VPIcon><span class="vp-sidebar-title">位操作与高级运算</span><span class="vp-arrow end"></span></button><!----></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-solid:server" sizing="both"></VPIcon><span class="vp-sidebar-title">系统调用与IO</span><span class="vp-arrow end"></span></button><!----></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-solid:rocket" sizing="both"></VPIcon><span class="vp-sidebar-title">实战项目</span><span class="vp-arrow end"></span></button><!----></section></li></ul></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-solid:desktop" sizing="both"></VPIcon><span class="vp-sidebar-title">操作系统</span><span class="vp-arrow end"></span></button><!----></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-solid:network-wired" sizing="both"></VPIcon><span class="vp-sidebar-title">计算机网络</span><span class="vp-arrow end"></span></button><!----></section></li></ul></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-solid:rocket" sizing="both"></VPIcon><span class="vp-sidebar-title">运维与部署</span><span class="vp-arrow end"></span></button><!----></section></li><li><section class="vp-sidebar-group"><button class="vp-sidebar-header clickable" type="button"><VPIcon icon="fa6-brands:linux" sizing="both"></VPIcon><span class="vp-sidebar-title">Linux</span><span class="vp-arrow end"></span></button><!----></section></li></ul><!----></aside><!--[--><main id="main-content" class="vp-page"><!--[--><!----><!----><nav class="vp-breadcrumb disable"></nav><div class="vp-page-title"><h1><VPIcon icon="fa6-solid:rotate"></VPIcon>递归</h1><div class="page-info"><AuthorInfo isoriginal="false" pageview="true" ispure="false"></AuthorInfo><OriginalInfo isoriginal="false" pageview="true" ispure="false"></OriginalInfo><DateInfo isoriginal="false" pageview="true" ispure="false"></DateInfo><PageViewInfo isoriginal="false" pageview="true" ispure="false"></PageViewInfo><ReadingTimeInfo isoriginal="false" pageview="true" ispure="false"></ReadingTimeInfo><CategoryInfo isoriginal="false" pageview="true" ispure="false"></CategoryInfo><TagInfo isoriginal="false" pageview="true" ispure="false"></TagInfo></div><hr></div><!----><div class="" vp-content><!----><div id="markdown-content"><h1 id="递归" tabindex="-1"><a class="header-anchor" href="#递归"><span>递归</span></a></h1><h2 id="递归的底层机制-栈的叠加" tabindex="-1"><a class="header-anchor" href="#递归的底层机制-栈的叠加"><span>递归的底层机制：栈的叠加</span></a></h2><p>递归在高级语言中看似优雅——函数调用自身。但在底层，每次递归调用都创建一个<strong>全新的栈帧</strong>，层层叠加，直到基准条件触发后逐层返回。</p><p>如果把递归比作俄罗斯套娃，栈帧就是一层层的娃娃壳——最外层打开后里面还有一个，直到最小的那个（基准条件），然后一层层合上返回。</p><!----><h2 id="递归的栈帧变化" tabindex="-1"><a class="header-anchor" href="#递归的栈帧变化"><span>递归的栈帧变化</span></a></h2><p>调用 <code>factorial(5)</code> 时栈帧的生长和收缩：</p><!----><div class="hint-container important"><p class="hint-container-title">递归的内存代价</p><p>每次递归调用至少消耗 8 字节（EBP + 返回地址），加上参数和局部变量。如果递归深度为 N，栈消耗至少 O(N)。<strong>栈溢出</strong>是递归最常见的问题——Linux 默认栈大小约 8MB，深度过大会导致栈溢出崩溃。</p></div><h2 id="经典递归-阶乘" tabindex="-1"><a class="header-anchor" href="#经典递归-阶乘"><span>经典递归：阶乘</span></a></h2><h3 id="递归实现" tabindex="-1"><a class="header-anchor" href="#递归实现"><span>递归实现</span></a></h3><div class="language-nasm line-numbers-mode" data-highlighter="shiki" data-ext="nasm" style="background-color:#282c34;color:#abb2bf;"><pre class="shiki one-dark-pro vp-code"><code class="language-nasm"><span class="line"><span>; factorial_rec.asm - 递归版阶乘</span></span>
+<span class="line"><span>; 编译: nasm -f elf32 factorial_rec.asm -o factorial_rec.o</span></span>
+<span class="line"><span>; 链接: gcc -m32 factorial_rec.o -o factorial_rec -nostdlib</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>section .data</span></span>
+<span class="line"><span>    n dd 5                      ; 计算 5!</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>section .text</span></span>
+<span class="line"><span>    global _start</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>_start:</span></span>
+<span class="line"><span>    push dword [n]              ; 参数 n</span></span>
+<span class="line"><span>    call factorial</span></span>
+<span class="line"><span>    add esp, 4                  ; 清理参数</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; EAX = 120 (5!)</span></span>
+<span class="line"><span>    mov ebx, eax</span></span>
+<span class="line"><span>    mov eax, 1</span></span>
+<span class="line"><span>    int 0x80</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>; ============================================</span></span>
+<span class="line"><span>; factorial - 递归计算阶乘</span></span>
+<span class="line"><span>; 输入: [ebp+8] = n</span></span>
+<span class="line"><span>; 输出: EAX = n!</span></span>
+<span class="line"><span>; ============================================</span></span>
+<span class="line"><span>factorial:</span></span>
+<span class="line"><span>    push ebp</span></span>
+<span class="line"><span>    mov ebp, esp</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    mov eax, [ebp+8]           ; n</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; 基准条件: n &lt;= 1</span></span>
+<span class="line"><span>    cmp eax, 1</span></span>
+<span class="line"><span>    jle .base_case</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; 递归: factorial(n-1)</span></span>
+<span class="line"><span>    dec eax</span></span>
+<span class="line"><span>    push eax                   ; 参数 n-1</span></span>
+<span class="line"><span>    call factorial</span></span>
+<span class="line"><span>    add esp, 4                 ; 清理参数</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; 乘以 n: result = n * factorial(n-1)</span></span>
+<span class="line"><span>    imul eax, [ebp+8]         ; EAX = factorial(n-1) * n</span></span>
+<span class="line"><span>    jmp .fact_done</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>.base_case:</span></span>
+<span class="line"><span>    mov eax, 1                 ; 0! = 1! = 1</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>.fact_done:</span></span>
+<span class="line"><span>    mov esp, ebp</span></span>
+<span class="line"><span>    pop ebp</span></span>
+<span class="line"><span>    ret</span></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3 id="栈帧详解-factorial-3" tabindex="-1"><a class="header-anchor" href="#栈帧详解-factorial-3"><span>栈帧详解：factorial(3)</span></a></h3><div class="language- line-numbers-mode" data-highlighter="shiki" data-ext="" style="background-color:#282c34;color:#abb2bf;"><pre class="shiki one-dark-pro vp-code"><code class="language-"><span class="line"><span>调用 factorial(3) 时的栈帧叠加：</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>┌────────────────────┐ ← 高地址</span></span>
+<span class="line"><span>│  参数 n=3          │</span></span>
+<span class="line"><span>│  返回地址 → _start │</span></span>
+<span class="line"><span>│  保存的 EBP        │</span></span>
+<span class="line"><span>│  参数 n=2          │</span></span>
+<span class="line"><span>│  返回地址 → fact   │</span></span>
+<span class="line"><span>│  保存的 EBP        │</span></span>
+<span class="line"><span>│  参数 n=1          │</span></span>
+<span class="line"><span>│  返回地址 → fact   │</span></span>
+<span class="line"><span>│  保存的 EBP ← EBP  │</span></span>
+<span class="line"><span>└────────────────────┘ ← 低地址 (ESP)</span></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h2 id="经典递归-斐波那契数列" tabindex="-1"><a class="header-anchor" href="#经典递归-斐波那契数列"><span>经典递归：斐波那契数列</span></a></h2><div class="language-nasm line-numbers-mode" data-highlighter="shiki" data-ext="nasm" style="background-color:#282c34;color:#abb2bf;"><pre class="shiki one-dark-pro vp-code"><code class="language-nasm"><span class="line"><span>; fib_rec.asm - 递归版斐波那契</span></span>
+<span class="line"><span>; 注意：递归版效率极低，仅作教学演示</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>section .data</span></span>
+<span class="line"><span>    n dd 8                      ; 计算 F(8) = 21</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>section .text</span></span>
+<span class="line"><span>    global _start</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>_start:</span></span>
+<span class="line"><span>    push dword [n]</span></span>
+<span class="line"><span>    call fib</span></span>
+<span class="line"><span>    add esp, 4</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    mov ebx, eax</span></span>
+<span class="line"><span>    mov eax, 1</span></span>
+<span class="line"><span>    int 0x80</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>; ============================================</span></span>
+<span class="line"><span>; fib - 递归计算斐波那契数</span></span>
+<span class="line"><span>; 输入: [ebp+8] = n</span></span>
+<span class="line"><span>; 输出: EAX = F(n)</span></span>
+<span class="line"><span>; ============================================</span></span>
+<span class="line"><span>fib:</span></span>
+<span class="line"><span>    push ebp</span></span>
+<span class="line"><span>    mov ebp, esp</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    mov ecx, [ebp+8]           ; n</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; 基准条件</span></span>
+<span class="line"><span>    cmp ecx, 0</span></span>
+<span class="line"><span>    je .fib_zero</span></span>
+<span class="line"><span>    cmp ecx, 1</span></span>
+<span class="line"><span>    je .fib_one</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; fib(n-1)</span></span>
+<span class="line"><span>    lea eax, [ecx-1]</span></span>
+<span class="line"><span>    push eax</span></span>
+<span class="line"><span>    call fib</span></span>
+<span class="line"><span>    add esp, 4</span></span>
+<span class="line"><span>    push eax                   ; 保存 fib(n-1) 的结果</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; fib(n-2)</span></span>
+<span class="line"><span>    lea eax, [ecx-2]</span></span>
+<span class="line"><span>    push eax</span></span>
+<span class="line"><span>    call fib</span></span>
+<span class="line"><span>    add esp, 4</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; EAX = fib(n-2), 栈顶 = fib(n-1)</span></span>
+<span class="line"><span>    pop edx                    ; EDX = fib(n-1)</span></span>
+<span class="line"><span>    add eax, edx               ; EAX = fib(n-1) + fib(n-2)</span></span>
+<span class="line"><span>    jmp .fib_done</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>.fib_zero:</span></span>
+<span class="line"><span>    xor eax, eax               ; F(0) = 0</span></span>
+<span class="line"><span>    jmp .fib_done</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>.fib_one:</span></span>
+<span class="line"><span>    mov eax, 1                 ; F(1) = 1</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>.fib_done:</span></span>
+<span class="line"><span>    mov esp, ebp</span></span>
+<span class="line"><span>    pop ebp</span></span>
+<span class="line"><span>    ret</span></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><div class="hint-container warning"><p class="hint-container-title">递归斐波那契的指数级复杂度</p><p>递归版斐波那契的时间复杂度是 O(2^n)！F(5) 会计算 F(4) 和 F(3)，F(4) 又计算 F(3) 和 F(2)……大量重复计算。这是递归的经典反面教材——<strong>能用迭代就用迭代</strong>。</p></div><h2 id="递归-vs-迭代的栈对比" tabindex="-1"><a class="header-anchor" href="#递归-vs-迭代的栈对比"><span>递归 vs 迭代的栈对比</span></a></h2><!----><table><thead><tr><th>特性</th><th>递归</th><th>迭代</th></tr></thead><tbody><tr><td>栈空间</td><td>O(N)</td><td>O(1)</td></tr><tr><td>时间复杂度</td><td>可能含重复计算</td><td>通常更优</td></tr><tr><td>代码可读性</td><td>对数学定义直观</td><td>需要手动管理状态</td></tr><tr><td>栈溢出风险</td><td>高</td><td>低</td></tr><tr><td>性能</td><td>函数调用开销大</td><td>循环开销小</td></tr></tbody></table><h2 id="尾递归优化" tabindex="-1"><a class="header-anchor" href="#尾递归优化"><span>尾递归优化</span></a></h2><p><strong>尾递归</strong>（Tail Recursion）是指递归调用是函数的最后一个操作，返回值直接是递归调用的结果。编译器可以将尾递归优化为循环，避免栈增长。</p><h3 id="普通递归-vs-尾递归" tabindex="-1"><a class="header-anchor" href="#普通递归-vs-尾递归"><span>普通递归 vs 尾递归</span></a></h3><div class="language-nasm line-numbers-mode" data-highlighter="shiki" data-ext="nasm" style="background-color:#282c34;color:#abb2bf;"><pre class="shiki one-dark-pro vp-code"><code class="language-nasm"><span class="line"><span>; 普通递归（非尾递归）: factorial(n)</span></span>
+<span class="line"><span>; 返回前还需要做乘法，不是最后一个操作</span></span>
+<span class="line"><span>factorial:</span></span>
+<span class="line"><span>    ...</span></span>
+<span class="line"><span>    push eax</span></span>
+<span class="line"><span>    call factorial             ; 递归调用</span></span>
+<span class="line"><span>    add esp, 4</span></span>
+<span class="line"><span>    imul eax, [ebp+8]         ; ← 递归调用后还有操作！不是尾递归</span></span>
+<span class="line"><span>    ...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>; 尾递归版: factorial(n, accumulator)</span></span>
+<span class="line"><span>; 递归调用是最后操作，无需返回后再计算</span></span>
+<span class="line"><span>factorial_tail:</span></span>
+<span class="line"><span>    push ebp</span></span>
+<span class="line"><span>    mov ebp, esp</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    mov eax, [ebp+8]          ; n</span></span>
+<span class="line"><span>    mov ecx, [ebp+12]         ; acc</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    cmp eax, 1</span></span>
+<span class="line"><span>    jle .tail_base</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; 递归调用: factorial_tail(n-1, n*acc)</span></span>
+<span class="line"><span>    imul ecx, eax             ; acc = n * acc</span></span>
+<span class="line"><span>    dec eax                   ; n = n - 1</span></span>
+<span class="line"><span>    push ecx                  ; 新 acc</span></span>
+<span class="line"><span>    push eax                  ; 新 n</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    mov esp, ebp              ; ← 关键：复用当前栈帧！</span></span>
+<span class="line"><span>    pop ebp</span></span>
+<span class="line"><span>    ; 直接跳转而非调用，不压入新返回地址</span></span>
+<span class="line"><span>    jmp factorial_tail        ; 尾调用优化</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>.tail_base:</span></span>
+<span class="line"><span>    mov eax, ecx              ; 返回 acc</span></span>
+<span class="line"><span>    mov esp, ebp</span></span>
+<span class="line"><span>    pop ebp</span></span>
+<span class="line"><span>    ret</span></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><!----><div class="hint-container tip"><p class="hint-container-title">尾递归优化的本质</p><p>尾递归优化将递归调用 <code>call + ret</code> 替换为 <code>jmp</code>，不压入新的返回地址，复用当前栈帧。这样栈深度始终为 O(1)，与迭代等价。</p><p>注意：NASM 本身不做尾递归优化——需要程序员手动将 <code>call</code> 改为 <code>jmp</code> 并复用栈帧。GCC 等编译器在 <code>-O2</code> 以上会自动做此优化。</p></div><h2 id="经典递归-汉诺塔" tabindex="-1"><a class="header-anchor" href="#经典递归-汉诺塔"><span>经典递归：汉诺塔</span></a></h2><div class="language-nasm line-numbers-mode" data-highlighter="shiki" data-ext="nasm" style="background-color:#282c34;color:#abb2bf;"><pre class="shiki one-dark-pro vp-code"><code class="language-nasm"><span class="line"><span>; hanoi.asm - 汉诺塔递归解法</span></span>
+<span class="line"><span>; 编译: nasm -f elf32 hanoi.asm -o hanoi.o</span></span>
+<span class="line"><span>; 链接: gcc -m32 hanoi.o -o hanoi</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>section .data</span></span>
+<span class="line"><span>    fmt db &#39;Move disk from %d to %d&#39;, 0xA, 0</span></span>
+<span class="line"><span>    n    dd 3                      ; 3 个盘子</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>section .text</span></span>
+<span class="line"><span>    extern printf</span></span>
+<span class="line"><span>    global main</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>main:</span></span>
+<span class="line"><span>    push ebp</span></span>
+<span class="line"><span>    mov ebp, esp</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; hanoi(3, 1, 3, 2) — 从柱1移到柱3，借助柱2</span></span>
+<span class="line"><span>    push dword 2               ; auxiliary</span></span>
+<span class="line"><span>    push dword 3               ; to</span></span>
+<span class="line"><span>    push dword 1               ; from</span></span>
+<span class="line"><span>    push dword [n]             ; n</span></span>
+<span class="line"><span>    call hanoi</span></span>
+<span class="line"><span>    add esp, 16</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    xor eax, eax</span></span>
+<span class="line"><span>    mov esp, ebp</span></span>
+<span class="line"><span>    pop ebp</span></span>
+<span class="line"><span>    ret</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>; ============================================</span></span>
+<span class="line"><span>; hanoi - 汉诺塔递归</span></span>
+<span class="line"><span>; 输入: [ebp+8]=n, [ebp+12]=from, [ebp+16]=to, [ebp+20]=aux</span></span>
+<span class="line"><span>; ============================================</span></span>
+<span class="line"><span>hanoi:</span></span>
+<span class="line"><span>    push ebp</span></span>
+<span class="line"><span>    mov ebp, esp</span></span>
+<span class="line"><span>    push ebx                   ; 保存 callee-saved</span></span>
+<span class="line"><span>    push esi</span></span>
+<span class="line"><span>    push edi</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    mov eax, [ebp+8]          ; n</span></span>
+<span class="line"><span>    cmp eax, 1</span></span>
+<span class="line"><span>    je .hanoi_base</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; hanoi(n-1, from, aux, to)</span></span>
+<span class="line"><span>    mov ecx, [ebp+16]         ; to → 作为 aux</span></span>
+<span class="line"><span>    push ecx</span></span>
+<span class="line"><span>    mov ecx, [ebp+20]         ; aux → 作为 to</span></span>
+<span class="line"><span>    push ecx</span></span>
+<span class="line"><span>    mov ecx, [ebp+12]         ; from</span></span>
+<span class="line"><span>    push ecx</span></span>
+<span class="line"><span>    dec eax</span></span>
+<span class="line"><span>    push eax</span></span>
+<span class="line"><span>    call hanoi</span></span>
+<span class="line"><span>    add esp, 16</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; 移动最底下的盘子: from → to</span></span>
+<span class="line"><span>    push dword [ebp+16]       ; to</span></span>
+<span class="line"><span>    push dword [ebp+12]       ; from</span></span>
+<span class="line"><span>    push fmt</span></span>
+<span class="line"><span>    call printf</span></span>
+<span class="line"><span>    add esp, 12</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    ; hanoi(n-1, aux, to, from)</span></span>
+<span class="line"><span>    mov ecx, [ebp+12]         ; from → 作为 aux</span></span>
+<span class="line"><span>    push ecx</span></span>
+<span class="line"><span>    mov ecx, [ebp+16]         ; to</span></span>
+<span class="line"><span>    push ecx</span></span>
+<span class="line"><span>    mov ecx, [ebp+20]         ; aux → 作为 from</span></span>
+<span class="line"><span>    push ecx</span></span>
+<span class="line"><span>    mov eax, [ebp+8]</span></span>
+<span class="line"><span>    dec eax</span></span>
+<span class="line"><span>    push eax</span></span>
+<span class="line"><span>    call hanoi</span></span>
+<span class="line"><span>    add esp, 16</span></span>
+<span class="line"><span>    jmp .hanoi_done</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>.hanoi_base:</span></span>
+<span class="line"><span>    ; 只有一个盘子，直接移动</span></span>
+<span class="line"><span>    push dword [ebp+16]       ; to</span></span>
+<span class="line"><span>    push dword [ebp+12]       ; from</span></span>
+<span class="line"><span>    push fmt</span></span>
+<span class="line"><span>    call printf</span></span>
+<span class="line"><span>    add esp, 12</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>.hanoi_done:</span></span>
+<span class="line"><span>    pop edi</span></span>
+<span class="line"><span>    pop esi</span></span>
+<span class="line"><span>    pop ebx</span></span>
+<span class="line"><span>    mov esp, ebp</span></span>
+<span class="line"><span>    pop ebp</span></span>
+<span class="line"><span>    ret</span></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h2 id="实战-用-gdb-跟踪递归" tabindex="-1"><a class="header-anchor" href="#实战-用-gdb-跟踪递归"><span>实战：用 GDB 跟踪递归</span></a></h2><div class="language-bash line-numbers-mode" data-highlighter="shiki" data-ext="bash" style="background-color:#282c34;color:#abb2bf;"><pre class="shiki one-dark-pro vp-code"><code class="language-bash"><span class="line"><span style="color:#61AFEF;">gdb</span><span style="color:#98C379;"> ./factorial_rec</span></span>
+<span class="line"><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">gdb</span><span style="color:#ABB2BF;">) </span><span style="color:#C678DD;">break</span><span style="color:#98C379;"> factorial</span></span>
+<span class="line"><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">gdb</span><span style="color:#ABB2BF;">) </span><span style="color:#61AFEF;">run</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic;"># 第1次命中: factorial(5)</span></span>
+<span class="line"><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">gdb</span><span style="color:#ABB2BF;">) </span><span style="color:#56B6C2;">print</span><span style="color:#E5C07B;"> *</span><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">int*</span><span style="color:#ABB2BF;">)(</span><span style="color:#E06C75;">$ebp</span><span style="color:#ABB2BF;">+8)</span></span>
+<span class="line"><span style="color:#E06C75;font-style:italic;">$1</span><span style="color:#ABB2BF;"> = 5</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">gdb</span><span style="color:#ABB2BF;">) </span><span style="color:#C678DD;">continue</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic;"># 第2次命中: factorial(4)</span></span>
+<span class="line"><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">gdb</span><span style="color:#ABB2BF;">) </span><span style="color:#56B6C2;">print</span><span style="color:#E5C07B;"> *</span><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">int*</span><span style="color:#ABB2BF;">)(</span><span style="color:#E06C75;">$ebp</span><span style="color:#ABB2BF;">+8)</span></span>
+<span class="line"><span style="color:#E06C75;font-style:italic;">$2</span><span style="color:#ABB2BF;"> = 4</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic;"># 查看调用栈</span></span>
+<span class="line"><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">gdb</span><span style="color:#ABB2BF;">) </span><span style="color:#61AFEF;">backtrace</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic;">#0  factorial at factorial_rec.asm:20</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic;">#1  0x08048356 in factorial at factorial_rec.asm:28</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic;">#2  0x08048356 in factorial at factorial_rec.asm:28</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic;">#3  0x08048356 in factorial at factorial_rec.asm:28</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic;">#4  0x08048356 in factorial at factorial_rec.asm:28</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic;">#5  0x080483d0 in _start at factorial_rec.asm:12</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic;"># 查看每一层的参数</span></span>
+<span class="line"><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">gdb</span><span style="color:#ABB2BF;">) </span><span style="color:#61AFEF;">frame</span><span style="color:#D19A66;"> 4</span></span>
+<span class="line"><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">gdb</span><span style="color:#ABB2BF;">) </span><span style="color:#56B6C2;">print</span><span style="color:#E5C07B;"> *</span><span style="color:#ABB2BF;">(</span><span style="color:#61AFEF;">int*</span><span style="color:#ABB2BF;">)(</span><span style="color:#E06C75;">$ebp</span><span style="color:#ABB2BF;">+8)</span></span>
+<span class="line"><span style="color:#E06C75;font-style:italic;">$3</span><span style="color:#ABB2BF;"> = 5    </span><span style="color:#7F848E;font-style:italic;"># 最外层 factorial(5)</span></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h2 id="小结" tabindex="-1"><a class="header-anchor" href="#小结"><span>小结</span></a></h2><!----><div class="hint-container tip"><p class="hint-container-title">面试要点</p><ul><li>递归在底层通过栈帧叠加实现，每次调用消耗 O(1) 栈空间，总深度 O(N)</li><li>递归必须有基准条件（Base Case），否则无限递归导致栈溢出</li><li>尾递归优化：将 <code>call</code> 改为 <code>jmp</code> + 复用栈帧，使栈深度降为 O(1)</li><li>递归版斐波那契时间复杂度 O(2^n)，实际应用中应使用迭代或记忆化</li><li>Linux 默认栈大小约 8MB，可用 <code>ulimit -s</code> 查看/修改</li></ul></div><div class="hint-container info"><p class="hint-container-title">原著参考</p><p>本章内容参考自《汇编语言：基于Linux环境（第3版）》Jeff Duntemann 第10章&quot;Decking Out the Procedures&quot;。书中对过程调用的深入讲解为理解递归的栈帧机制奠定了基础。</p></div></div><!----><!----><!----></div><footer class="vp-page-meta"><div class="vp-meta-item edit-link"><a class="auto-link external-link vp-meta-label" href="https://github.com/moklgydocs/moklgydocs.github.io/edit/main/src/cs/汇编语言/03_过程与栈/03_递归.md" aria-label="在 GitHub 上编辑此页" rel="noopener noreferrer" target="_blank"><!--[--><svg xmlns="http://www.w3.org/2000/svg" class="icon edit-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-label="edit icon" name="edit"><path d="M430.818 653.65a60.46 60.46 0 0 1-50.96-93.281l71.69-114.012 7.773-10.365L816.038 80.138A60.46 60.46 0 0 1 859.225 62a60.46 60.46 0 0 1 43.186 18.138l43.186 43.186a60.46 60.46 0 0 1 0 86.373L588.879 565.55l-8.637 8.637-117.466 68.234a60.46 60.46 0 0 1-31.958 11.229z"></path><path d="M728.802 962H252.891A190.883 190.883 0 0 1 62.008 771.98V296.934a190.883 190.883 0 0 1 190.883-192.61h267.754a60.46 60.46 0 0 1 0 120.92H252.891a69.962 69.962 0 0 0-69.098 69.099V771.98a69.962 69.962 0 0 0 69.098 69.098h475.911A69.962 69.962 0 0 0 797.9 771.98V503.363a60.46 60.46 0 1 1 120.922 0V771.98A190.883 190.883 0 0 1 728.802 962z"></path></svg><!--]-->在 GitHub 上编辑此页<!----></a></div><div class="vp-meta-item git-info"><!----><!----></div></footer><nav class="vp-page-nav"><a class="route-link auto-link prev" href="/cs/%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/03_%E8%BF%87%E7%A8%8B%E4%B8%8E%E6%A0%88/02_%E5%B1%80%E9%83%A8%E5%8F%98%E9%87%8F%E4%B8%8E%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92.html" aria-label="局部变量与参数传递"><div class="hint"><span class="arrow start"></span>上一页</div><div class="link"><VPIcon icon="fa6-solid:arrow-right-arrow-left"></VPIcon>局部变量与参数传递</div></a><!----></nav><!----><!----><!--]--></main><!--]--><!----></div><!--]--><!--]--><!--[--><!----><!----><!--[--><!--]--><!--[--><!-- 顶部阅读进度条 --><div class="reading-progress" style="width:0%;"></div><!-- 阅读设置浮动按钮 --><div class="reading-fab" title="阅读设置"><span>阅</span></div><!-- 设置面板 --><!----><!--]--><!--]--><!--]--></div>
+    <script type="module" src="/assets/app-BB6Ykw7x.js" defer></script>
+  </body>
+</html>

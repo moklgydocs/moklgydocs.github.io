@@ -1,0 +1,1 @@
+var e=`/assets/%E8%AE%A1%E5%88%92%E7%AE%A1%E7%90%86%E6%A8%A1%E5%9D%97-DF7ugV09.png`;export{e as t};
