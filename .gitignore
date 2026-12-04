@@ -9,3 +9,4 @@ verify_obs.sh.tmp
 .build/
 .tmp_*.mjs
 .tmp_*.cjs
+src/.vuepress/dist-tv/
