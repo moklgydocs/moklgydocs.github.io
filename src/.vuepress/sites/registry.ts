@@ -23,6 +23,13 @@ export const SITE_DIRS: Record<string, string[]> = {
   cs: ["cs", "linux", "ops"],
 };
 
+/** 本次打包实际包含的站点（逗号分隔）。不设 = 全部，用于 TV/单站离线包。
+ *  例：语言版 TV 包只装了 lang-a/lang-b 两片，站点导航里其余 8 个入口指向不存在的页面。 */
+export const SITE_PACKAGE: string[] = (process.env.SITE_PACKAGE || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 /** 站点入口（导航里的「站点导航」下拉） */
 export const SITE_ENTRIES = [
   { text: "门户", icon: "fa6-solid:house", link: "/" },

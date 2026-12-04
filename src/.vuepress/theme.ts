@@ -1,7 +1,7 @@
 import { hopeTheme, navbar, sidebar } from "vuepress-theme-hope";
 import { navbarConfig } from "./navbar.js";
 import { sidebarGroups } from "./sidebar.js";
-import { SITE_DIRS, SITE_ENTRIES } from "./sites/registry.js";
+import { SITE_DIRS, SITE_ENTRIES, SITE_PACKAGE } from "./sites/registry.js";
 
 /** 取导航项对应的顶层目录（"/backend/" → "backend"） */
 const topDir = (value: unknown): string =>
@@ -26,19 +26,37 @@ const siteNavbar = (site: string) => {
   const own = navbarConfig
     .map((item: any) => (typeof item === "string" ? null : cutNav(item, dirs)))
     .filter((item: any) => item != null);
+  // 单站离线包(TV 语言版)只装了部分分片:站点导航按包内容过滤,首页/关于我 指向门户,
+  // 门户不在包里时一并去掉,否则点了必然落到不存在的页面。
+  const siteOfLink = (link: string): string =>
+    link === "/" ? "portal" : link.replace(/^\//, "").split("/")[0];
+  const entries = SITE_PACKAGE.length
+    ? SITE_ENTRIES.filter((entry: { link: string }) =>
+        SITE_PACKAGE.includes(siteOfLink(entry.link)),
+      )
+    : SITE_ENTRIES;
+  const withPortal = !SITE_PACKAGE.length || SITE_PACKAGE.includes("portal");
   return navbar([
-    "/",
+    withPortal ? "/" : `/${site}/`,
     ...own,
-    {
-      text: "站点导航",
-      icon: "fa6-solid:compass",
-      children: SITE_ENTRIES,
-    },
-    {
-      text: "关于我",
-      icon: "fa6-solid:user",
-      link: "/portfolio",
-    },
+    ...(entries.length > 1
+      ? [
+          {
+            text: "站点导航",
+            icon: "fa6-solid:compass",
+            children: entries,
+          },
+        ]
+      : []),
+    ...(withPortal
+      ? [
+          {
+            text: "关于我",
+            icon: "fa6-solid:user",
+            link: "/portfolio",
+          },
+        ]
+      : []),
   ]);
 };
 

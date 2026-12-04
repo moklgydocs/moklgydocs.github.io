@@ -16,6 +16,18 @@ import GrammarExpandAll from "./components/GrammarExpandAll.vue";
 import VerbDrill from "./components/VerbDrill.vue";
 import ReadingMode from "./components/ReadingMode.vue";
 
+// 跨分片整页跳转的地址归一化。
+// Capacitor 安卓的本地服务(WebViewLocalServer)开着 html5mode:凡是"最后一段不含点"的路径,
+// 一律回退到**根** index.html,目录式链接 /backend/ 于是被门户 bundle 接走 → 渲染 404。
+// 所以硬跳必须落到真实文件 /backend/index.html,再由 config.ts 的 head 脚本把地址改回 /backend/,
+// 让 VuePress 路由表能匹配上。网站/Electron 两端对两种写法都成立,行为一致。
+const hardHref = (href: string): string => {
+  if (!href.startsWith("/") || href.startsWith("//")) return href;
+  const m = /^([^?#]*)(.*)$/.exec(href);
+  if (!m) return href;
+  return m[1].endsWith("/") ? m[1] + "index.html" + m[2] : href;
+};
+
 export default defineClientConfig({
   rootComponents: [ReadingMode],
   enhance({ app, router }) {
@@ -44,7 +56,7 @@ export default defineClientConfig({
         segments[0] = legacy;
         const target =
           "/" + segments.join("/") + (pathname.endsWith("/") ? "/" : "") + window.location.search + window.location.hash;
-        window.location.replace(target);
+        window.location.replace(hardHref(target));
       }
     }
     // 分片构建产物合包后,跨分片链接在本分片路由表中不存在(SPA 客户端导航会渲 404)。
@@ -62,7 +74,7 @@ export default defineClientConfig({
           if (!resolveRoute(p).notFound) return;
           e.preventDefault();
           e.stopPropagation();
-          window.location.assign(href);
+          window.location.assign(hardHref(href));
         },
         true,
       );
@@ -118,7 +130,7 @@ export default defineClientConfig({
         } catch {
           /* 隐私模式下 sessionStorage 可能不可用,直接重载 */
         }
-        window.location.assign(target);
+        window.location.assign(hardHref(target));
       });
     }
 
